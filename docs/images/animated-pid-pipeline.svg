@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 280" width="960" height="280" role="img" aria-label="Animated Closed-Loop PID Block Diagram">
+  <defs>
+    <pattern id="grid2" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#16202C" stroke-width="0.8"/>
+    </pattern>
+    <style>
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+      .fwd { stroke: #F59E0B; stroke-width: 2; fill: none; stroke-dasharray: 7 5; animation: go 1.1s linear infinite; }
+      .fb { stroke: #38BDF8; stroke-width: 2; fill: none; stroke-dasharray: 7 5; animation: go 1.3s linear infinite; }
+      .b-p { stroke: #38BDF8; stroke-width: 1.8; fill: none; stroke-dasharray: 5 5; animation: go 1.0s linear infinite; }
+      .b-i { stroke: #F59E0B; stroke-width: 1.8; fill: none; stroke-dasharray: 5 5; animation: go 1.2s linear infinite; }
+      .b-d { stroke: #34D399; stroke-width: 1.8; fill: none; stroke-dasharray: 5 5; animation: go 0.9s linear infinite; }
+      @keyframes go { to { stroke-dashoffset: -24; } }
+    </style>
+  </defs>
+
+  <rect x="2" y="2" width="956" height="276" rx="14" fill="#0B1117" stroke="#1E293B" stroke-width="1.5"/>
+  <rect x="2" y="2" width="956" height="276" rx="14" fill="url(#grid2)"/>
+
+  <text x="26" y="30" class="mono" font-size="11" font-weight="700" fill="#38BDF8" letter-spacing="1.2">CLOSED-LOOP PID SIGNAL FLOW · 10 MS CONFIGURED SAMPLE TIME</text>
+  <text x="934" y="30" text-anchor="end" class="mono" font-size="10.5" fill="#94A3B8">u(t) = Kp·e(t) + Ki·∫e(t)dt + Kd·de(t)/dt</text>
+
+  <!-- Setpoint -->
+  <rect x="24" y="96" width="116" height="58" rx="8" fill="#101C2B" stroke="#38BDF8" stroke-width="1.3"/>
+  <text x="82" y="119" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#E2E8F0">SETPOINT r(t)</text>
+  <text x="82" y="138" text-anchor="middle" class="mono" font-size="10" fill="#7DD3FC">180° / 181°</text>
+
+  <!-- Error Junction -->
+  <path d="M 140 125 L 178 125" class="fwd"/>
+  <circle cx="196" cy="125" r="17" fill="#111827" stroke="#F59E0B" stroke-width="1.8"/>
+  <text x="196" y="130" text-anchor="middle" class="mono" font-size="16" font-weight="700" fill="#FBBF24">Σ</text>
+  <text x="174" y="116" class="mono" font-size="11" fill="#34D399">+</text>
+  <text x="206" y="154" class="mono" font-size="12" fill="#F87171">−</text>
+
+  <!-- Split to P, I, D -->
+  <path d="M 213 125 L 244 125 L 244 68 L 274 68" class="b-p"/>
+  <path d="M 213 125 L 274 125" class="b-i"/>
+  <path d="M 213 125 L 244 125 L 244 182 L 274 182" class="b-d"/>
+
+  <!-- P Block -->
+  <rect x="274" y="46" width="150" height="44" rx="8" fill="#0C1E2E" stroke="#38BDF8" stroke-width="1.4"/>
+  <text x="349" y="65" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#38BDF8">PROPORTIONAL</text>
+  <text x="349" y="81" text-anchor="middle" class="mono" font-size="10" fill="#CBD5E1">Kp = 60</text>
+
+  <!-- I Block -->
+  <rect x="274" y="103" width="150" height="44" rx="8" fill="#21170B" stroke="#F59E0B" stroke-width="1.4"/>
+  <text x="349" y="122" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#FBBF24">INTEGRAL</text>
+  <text x="349" y="138" text-anchor="middle" class="mono" font-size="10" fill="#CBD5E1">Ki = 270</text>
+
+  <!-- D Block -->
+  <rect x="274" y="160" width="150" height="44" rx="8" fill="#0B221D" stroke="#34D399" stroke-width="1.4"/>
+  <text x="349" y="179" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#34D399">DERIVATIVE</text>
+  <text x="349" y="195" text-anchor="middle" class="mono" font-size="10" fill="#CBD5E1">Kd = 2.2</text>
+
+  <!-- Join to Clamp -->
+  <path d="M 424 68 L 456 68 L 456 125 L 486 125" class="b-p"/>
+  <path d="M 424 125 L 486 125" class="b-i"/>
+  <path d="M 424 182 L 456 182 L 456 125 L 486 125" class="b-d"/>
+
+  <!-- Saturation Block -->
+  <rect x="486" y="96" width="122" height="58" rx="8" fill="#171E29" stroke="#64748B" stroke-width="1.3"/>
+  <text x="547" y="119" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#E2E8F0">SATURATION</text>
+  <text x="547" y="137" text-anchor="middle" class="mono" font-size="10" fill="#FBBF24">[-255, +255]</text>
+
+  <!-- L298N + Motors -->
+  <path d="M 608 125 L 642 125" class="fwd"/>
+  <rect x="642" y="96" width="126" height="58" rx="8" fill="#21170B" stroke="#F59E0B" stroke-width="1.3"/>
+  <text x="705" y="119" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#FBBF24">L298N + MOTORS</text>
+  <text x="705" y="137" text-anchor="middle" class="mono" font-size="9.5" fill="#CBD5E1">MIN_ABS = 30</text>
+
+  <!-- Plant -->
+  <path d="M 768 125 L 802 125" class="fwd"/>
+  <rect x="802" y="96" width="132" height="58" rx="8" fill="#101C2B" stroke="#38BDF8" stroke-width="1.4"/>
+  <text x="868" y="119" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#38BDF8">ROBOT PLANT</text>
+  <text x="868" y="137" text-anchor="middle" class="mono" font-size="9.5" fill="#CBD5E1">Pitch Angle θ(t)</text>
+
+  <!-- Negative Feedback Loop via MPU6050 DMP -->
+  <path d="M 868 154 L 868 238 L 620 238" class="fb"/>
+  <rect x="444" y="218" width="176" height="40" rx="8" fill="#0C1E2E" stroke="#38BDF8" stroke-width="1.3"/>
+  <text x="532" y="236" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#38BDF8">MPU6050 DMP + FIFO</text>
+  <text x="532" y="250" text-anchor="middle" class="mono" font-size="9" fill="#94A3B8">Quaternion → Pitch (400 kHz I2C)</text>
+  <path d="M 444 238 L 196 238 L 196 144" class="fb"/>
+</svg>

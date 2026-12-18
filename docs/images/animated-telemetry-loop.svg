@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 340" width="960" height="340" role="img" aria-label="Self-Balancing Robot Telemetry and Control Flow">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#16202C" stroke-width="0.8"/>
+    </pattern>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B1117"/>
+      <stop offset="100%" stop-color="#101822"/>
+    </linearGradient>
+    <style>
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+      .flow-cyan { stroke: #38BDF8; stroke-width: 1.8; fill: none; stroke-dasharray: 6 6; animation: dash 1.2s linear infinite; }
+      .flow-amber { stroke: #F59E0B; stroke-width: 1.8; fill: none; stroke-dasharray: 6 6; animation: dash 1.5s linear infinite; }
+      .flow-green { stroke: #34D399; stroke-width: 1.8; fill: none; stroke-dasharray: 6 6; animation: dash 1.1s linear infinite; }
+      .pulse { animation: pulseAnim 1.8s ease-in-out infinite; }
+      .pulse-slow { animation: pulseAnim 2.4s ease-in-out infinite; }
+      @keyframes dash { to { stroke-dashoffset: -24; } }
+      @keyframes pulseAnim { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+    </style>
+  </defs>
+
+  <rect x="2" y="2" width="956" height="336" rx="14" fill="url(#bg)" stroke="#1E293B" stroke-width="1.5"/>
+  <rect x="2" y="2" width="956" height="336" rx="14" fill="url(#grid)"/>
+
+  <!-- Left: Minimalist Robot Wireframe (3-tier chassis + flat MPU6050 on top) -->
+  <g transform="translate(32, 68)">
+    <text x="58" y="-12" text-anchor="middle" class="mono" font-size="10" fill="#64748B" letter-spacing="1.5">PHYSICAL ROBOT</text>
+    <!-- Flat MPU6050 rigidly mounted on top -->
+    <rect x="40" y="6" width="36" height="8" rx="2" fill="#0C2D48" stroke="#38BDF8" stroke-width="1.4"/>
+    <circle cx="58" cy="10" r="2.2" fill="#38BDF8" class="pulse"/>
+    <!-- 3-Tier Black Chassis -->
+    <rect x="22" y="16" width="72" height="128" rx="4" fill="#111827" stroke="#334155" stroke-width="1.6"/>
+    <!-- Tier 1: Arduino Uno -->
+    <line x1="22" y1="54" x2="94" y2="54" stroke="#334155" stroke-width="1.2"/>
+    <rect x="30" y="34" width="56" height="16" rx="2" fill="#0F2942" stroke="#0284C7" stroke-width="1"/>
+    <text x="58" y="45" text-anchor="middle" class="mono" font-size="8.5" fill="#7DD3FC">ARDUINO UNO</text>
+    <!-- Tier 2: L298N -->
+    <line x1="22" y1="96" x2="94" y2="96" stroke="#334155" stroke-width="1.2"/>
+    <rect x="34" y="68" width="48" height="22" rx="2" fill="#2A1418" stroke="#F59E0B" stroke-width="1"/>
+    <text x="58" y="82" text-anchor="middle" class="mono" font-size="8.5" fill="#FCD34D">L298N</text>
+    <!-- Tier 3: 2x Li-Ion -->
+    <rect x="32" y="106" width="52" height="26" rx="2" fill="#17202A" stroke="#475569" stroke-width="1"/>
+    <text x="58" y="122" text-anchor="middle" class="mono" font-size="8.5" fill="#94A3B8">2× Li-ION</text>
+    <!-- Wheel & BO Motor -->
+    <circle cx="58" cy="162" r="26" fill="#0B1117" stroke="#475569" stroke-width="3"/>
+    <circle cx="58" cy="162" r="14" fill="#1E293B" stroke="#EAB308" stroke-width="2"/>
+    <circle cx="58" cy="162" r="4" fill="#EAB308"/>
+    <text x="58" y="210" text-anchor="middle" class="mono" font-size="9.5" fill="#64748B">120 × 60 × 170 mm</text>
+    <text x="58" y="224" text-anchor="middle" class="mono" font-size="9" fill="#475569">SolidWorks 3D-Printed</text>
+  </g>
+
+  <!-- Animated connectors: Robot -> Sensor & Driver Cards -->
+  <path d="M 108 78 C 145 78, 152 92, 192 92" class="flow-cyan"/>
+  <path d="M 114 148 C 150 148, 152 222, 192 222" class="flow-amber"/>
+
+  <!-- Card 1: MPU6050 Sensor Node -->
+  <g transform="translate(194, 54)">
+    <rect x="0" y="0" width="206" height="92" rx="10" fill="#0C1926" stroke="#0EA5E9" stroke-width="1.3"/>
+    <circle cx="16" cy="20" r="4" fill="#38BDF8" class="pulse"/>
+    <text x="28" y="24" class="mono" font-size="11" font-weight="700" fill="#38BDF8">MPU6050 6-AXIS IMU</text>
+    <text x="16" y="45" class="sans" font-size="11" fill="#CBD5E1">Rigidly mounted flat on top.</text>
+    <text x="16" y="62" class="sans" font-size="11" fill="#94A3B8">On-chip DMP fuses accel + gyro</text>
+    <text x="16" y="79" class="mono" font-size="10" fill="#7DD3FC">I2C 400 kHz (A4/A5) · INT D2</text>
+  </g>
+
+  <!-- Card 2: L298N Motor Driver Node -->
+  <g transform="translate(194, 178)">
+    <rect x="0" y="0" width="206" height="92" rx="10" fill="#1C150C" stroke="#D97706" stroke-width="1.3"/>
+    <circle cx="16" cy="20" r="4" fill="#F59E0B" class="pulse-slow"/>
+    <text x="28" y="24" class="mono" font-size="11" font-weight="700" fill="#FBBF24">L298N + BO MOTORS</text>
+    <text x="16" y="45" class="sans" font-size="11" fill="#CBD5E1">Dual H-bridge PWM actuation.</text>
+    <text x="16" y="62" class="sans" font-size="11" fill="#94A3B8">Accelerates wheels under CoM</text>
+    <text x="16" y="79" class="mono" font-size="10" fill="#FCD34D">ENA D11 · ENB D10 · IN1-4 D4-7</text>
+  </g>
+
+  <!-- Connectors to Center Telemetry Card -->
+  <path d="M 400 100 C 425 100, 425 135, 448 135" class="flow-cyan"/>
+  <path d="M 400 224 C 425 224, 425 200, 448 200" class="flow-amber"/>
+
+  <!-- Center Card: Signals & PID Parameters -->
+  <g transform="translate(450, 42)">
+    <text x="4" y="-10" class="mono" font-size="10" fill="#64748B" letter-spacing="1.4">FIRMWARE SIGNALS READ</text>
+    <rect x="0" y="0" width="246" height="252" rx="10" fill="#0F1722" stroke="#334155" stroke-width="1.3"/>
+    <g class="mono" font-size="10.5">
+      <text x="14" y="28" fill="#E2E8F0">pitch_input</text>
+      <text x="116" y="28" fill="#7DD3FC">ypr[1]*180/π + 180</text>
+      <line x1="14" y1="38" x2="232" y2="38" stroke="#1E293B"/>
+
+      <text x="14" y="58" fill="#E2E8F0">setpoint</text>
+      <text x="116" y="58" fill="#34D399">180.0° (.ino) / 181°</text>
+      <line x1="14" y1="68" x2="232" y2="68" stroke="#1E293B"/>
+
+      <text x="14" y="88" fill="#E2E8F0">Kp / Ki / Kd</text>
+      <text x="116" y="88" fill="#FBBF24">60 / 270 / 2.2</text>
+      <line x1="14" y1="98" x2="232" y2="98" stroke="#1E293B"/>
+
+      <text x="14" y="118" fill="#E2E8F0">sample_time</text>
+      <text x="116" y="118" fill="#CBD5E1">10 ms (nominal)</text>
+      <line x1="14" y1="128" x2="232" y2="128" stroke="#1E293B"/>
+
+      <text x="14" y="148" fill="#E2E8F0">pwm_limits</text>
+      <text x="116" y="148" fill="#CBD5E1">[-255, +255]</text>
+      <line x1="14" y1="158" x2="232" y2="158" stroke="#1E293B"/>
+
+      <text x="14" y="178" fill="#E2E8F0">min_speed</text>
+      <text x="116" y="178" fill="#CBD5E1">30 (deadband)</text>
+      <line x1="14" y1="188" x2="232" y2="188" stroke="#1E293B"/>
+
+      <text x="14" y="208" fill="#E2E8F0">motor_trim</text>
+      <text x="116" y="208" fill="#94A3B8">0.8 (.ino) / 0.9</text>
+    </g>
+    <text x="14" y="238" class="mono" font-size="9.5" fill="#64748B">+ separate SBR.ino (L293D + 0.98/0.02)</text>
+  </g>
+
+  <!-- Connector to Right Control Status Card -->
+  <path d="M 696 168 L 732 168" class="flow-green"/>
+  <polygon points="732,163 740,168 732,173" fill="#34D399"/>
+
+  <!-- Right Card: Per-Subsystem Control Loop Status -->
+  <g transform="translate(742, 64)">
+    <rect x="0" y="0" width="194" height="206" rx="10" fill="#0B1C19" stroke="#10B981" stroke-width="1.3"/>
+    <text x="14" y="24" class="mono" font-size="10.5" font-weight="700" fill="#34D399">ACTIVE CONTROL LOOP</text>
+
+    <circle cx="18" cy="52" r="4" fill="#38BDF8" class="pulse"/>
+    <text x="30" y="56" class="sans" font-size="11.5" fill="#E2E8F0">Sensing · DMP FIFO</text>
+
+    <circle cx="18" cy="82" r="4" fill="#FBBF24" class="pulse-slow"/>
+    <text x="30" y="86" class="sans" font-size="11.5" fill="#E2E8F0">PID · u(t) = P + I + D</text>
+
+    <circle cx="18" cy="112" r="4" fill="#34D399" class="pulse"/>
+    <text x="30" y="116" class="sans" font-size="11.5" fill="#E2E8F0">Drive · Signed PWM</text>
+
+    <circle cx="18" cy="142" r="4" fill="#F87171"/>
+    <text x="30" y="146" class="sans" font-size="11.5" fill="#CBD5E1">Offsets · Pending Calib.</text>
+
+    <line x1="14" y1="164" x2="180" y2="164" stroke="#1E3A34"/>
+    <text x="14" y="182" class="mono" font-size="9.2" fill="#6EE7B7">Club RoboGenius · ENSA Fès</text>
+    <text x="14" y="196" class="mono" font-size="8.8" fill="#64748B">Active feedback · no passive stability</text>
+  </g>
+</svg>
